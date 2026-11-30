@@ -8,7 +8,6 @@ plugins {
 
 dependencies {
     implementation(project(":shared"))
-    implementation(project(":bazi-ui"))
     implementation(project(":oink-compat"))
 
     implementation(compose.desktop.currentOs)
