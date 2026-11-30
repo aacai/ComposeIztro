@@ -2,7 +2,7 @@
 
 基于 [SylarLong/iztro](https://github.com/SylarLong/iztro) 的 Kotlin Multiplatform 紫微斗数排盘与渲染引擎。
 
-> 致谢：[aacai/ComposeIztro](https://github.com/aacai/ComposeIztro) 与 [SylarLong/iztro](https://github.com/SylarLong/iztro) 的开源工作。
+> 致谢：[SylarLong/iztro](https://github.com/SylarLong/iztro) 的开源工作。
 
 ## 能力
 
