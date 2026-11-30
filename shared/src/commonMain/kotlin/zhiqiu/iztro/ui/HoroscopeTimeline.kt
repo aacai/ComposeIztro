@@ -340,7 +340,7 @@ private fun solarDateForAge(chart: DemoChart, age: Int, month: Int = 6, day: Int
 private fun solarDateForLunar(lunarYear: Int, lunarMonth: Int, lunarDay: Int): String {
     val m = lunarMonth.coerceIn(1, 12)
     val d = lunarDay.coerceIn(1, 28)
-    return "%04d-%02d-%02d".format(lunarYear, m, d)
+    return "${lunarYear.toString().padStart(4, '0')}-${m.toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}"
 }
 
 /** 农历年干支：公元年与甲子纪年差 4（与历法库一致），O(1) 不查表 */

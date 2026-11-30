@@ -1,5 +1,6 @@
 package zhiqiu.iztro
 
+import kotlin.concurrent.Volatile
 import zhiqiu.iztro.astro.bySolar
 import zhiqiu.iztro.astro.getPalaceNames as astroGetPalaceNames
 import zhiqiu.iztro.astro.horoscope
