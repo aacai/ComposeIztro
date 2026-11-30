@@ -61,6 +61,8 @@ private val LuckCellMaxWidth = 60.dp
 fun BaziFlowPage(
     chart: FlowChart,
     onSelectionChange: (FlowSelection) -> Unit = {},
+    modifier: Modifier = Modifier.fillMaxSize(),
+    scrollable: Boolean = true,
 ) {
     FlowBody(
         chart = chart,
@@ -75,6 +77,8 @@ fun BaziFlowPage(
             val cur = chart.selection
             onSelectionChange(FlowSelection(cur.decadeIndex, cur.yearIndex, i))
         },
+        modifier = modifier,
+        scrollable = scrollable,
     )
 }
 
@@ -84,51 +88,56 @@ private fun FlowBody(
     onSelectDecade: (Int) -> Unit,
     onSelectYear: (Int) -> Unit,
     onSelectMonth: (Int) -> Unit,
+    modifier: Modifier,
+    scrollable: Boolean,
 ) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WuXingColors.Page),
-        contentPadding = PaddingValues(vertical = 4.dp),
-    ) {
-        item {
-            BaziChartHeader(
-                solarLabel = chart.solarLabel,
-                termLabel = chart.termLabel,
-                modifier = Modifier.padding(horizontal = 8.dp),
+    val content: @Composable () -> Unit = {
+        BaziChartHeader(
+            solarLabel = chart.solarLabel,
+            termLabel = chart.termLabel,
+            modifier = Modifier.padding(horizontal = 8.dp),
+        )
+        Column(
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .fillMaxWidth()
+                .background(WuXingColors.Panel, RoundedCornerShape(10.dp))
+                .padding(vertical = 8.dp),
+        ) {
+            SevenPillarPanel(chart.pillars)
+
+            SectionTitle("大运", chart.qiYunLabel)
+            DecadeRow(chart.decades, chart.selection.decadeIndex, onSelectDecade)
+
+            SoftLine()
+            SectionTitle("流年")
+            YearRow(chart.years, chart.selection.yearIndex, onSelectYear)
+
+            SoftLine()
+            SectionTitle("流月")
+            MonthRow(chart.months, chart.selection.monthIndex, onSelectMonth)
+
+            Spacer(modifier = Modifier.height(10.dp))
+            RelationBlock(
+                natalStem = chart.natalStemRelations,
+                luckStem = chart.luckStemRelations,
+                natalBranch = chart.natalBranchRelations,
+                luckBranch = chart.luckBranchRelations,
             )
         }
-        item {
-            Column(
-                modifier = Modifier
-                    .padding(top = 4.dp)
-                    .fillMaxWidth()
-                    .background(WuXingColors.Panel, RoundedCornerShape(10.dp))
-                    .padding(vertical = 8.dp),
-            ) {
-                SevenPillarPanel(chart.pillars)
-
-                SectionTitle("大运", chart.qiYunLabel)
-                DecadeRow(chart.decades, chart.selection.decadeIndex, onSelectDecade)
-
-                SoftLine()
-                SectionTitle("流年")
-                YearRow(chart.years, chart.selection.yearIndex, onSelectYear)
-
-                SoftLine()
-                SectionTitle("流月")
-                MonthRow(chart.months, chart.selection.monthIndex, onSelectMonth)
-
-                Spacer(modifier = Modifier.height(10.dp))
-                RelationBlock(
-                    natalStem = chart.natalStemRelations,
-                    luckStem = chart.luckStemRelations,
-                    natalBranch = chart.natalBranchRelations,
-                    luckBranch = chart.luckBranchRelations,
-                )
-            }
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+    if (scrollable) {
+        LazyColumn(
+            modifier = modifier.background(WuXingColors.Page),
+            contentPadding = PaddingValues(vertical = 4.dp),
+        ) {
+            item { content() }
         }
-        item { Spacer(modifier = Modifier.height(16.dp)) }
+    } else {
+        Column(modifier = modifier.background(WuXingColors.Page).padding(vertical = 4.dp)) {
+            content()
+        }
     }
 }
 

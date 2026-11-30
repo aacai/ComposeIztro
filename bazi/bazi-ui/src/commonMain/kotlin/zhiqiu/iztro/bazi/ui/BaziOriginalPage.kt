@@ -58,8 +58,10 @@ fun BaziOriginalPage(
     chart: OriginalChart,
     onBaziElementClick: ((type: BaziElementType, name: String) -> Unit)? = null,
     onTenGodClick: ((name: String) -> Unit)? = null,
+    modifier: Modifier = Modifier.fillMaxSize(),
+    scrollable: Boolean = true,
 ) {
-    OriginalBody(chart, onBaziElementClick, onTenGodClick)
+    OriginalBody(chart, onBaziElementClick, onTenGodClick, modifier, scrollable)
 }
 
 @Composable
@@ -67,18 +69,19 @@ fun OriginalBody(
     chart: OriginalChart,
     onBaziElementClick: ((type: BaziElementType, name: String) -> Unit)? = null,
     onTenGodClick: ((name: String) -> Unit)? = null,
+    modifier: Modifier = Modifier.fillMaxSize(),
+    scrollable: Boolean = true,
 ) {
     val pillars = chart.pillars
     val tenGodClick: ((String) -> Unit)? = onTenGodClick
         ?: onBaziElementClick?.let { callback ->
             { name: String -> callback(BaziElementType.TenGod, name) }
         }
+    val rootModifier = modifier
+        .background(WuXingColors.Page)
+        .padding(horizontal = 12.dp, vertical = 10.dp)
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WuXingColors.Page)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+        modifier = if (scrollable) rootModifier.verticalScroll(rememberScrollState()) else rootModifier,
     ) {
         BaziChartHeader(solarLabel = chart.solarLabel, termLabel = chart.termLabel)
         Spacer(modifier = Modifier.height(10.dp))
