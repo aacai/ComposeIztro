@@ -75,10 +75,75 @@ internal val zhCN = mapOf(
     "shituo" to "时陀", "shima" to "时马",
 )
 
-private val translations = mapOf("zh-CN" to zhCN)
+private val enUS = mapOf(
+    "jiaHeavenly" to "Jia", "yiHeavenly" to "Yi", "bingHeavenly" to "Bing", "dingHeavenly" to "Ding", "wuHeavenly" to "Wu Stem",
+    "jiHeavenly" to "Ji", "gengHeavenly" to "Geng", "xinHeavenly" to "Xin", "renHeavenly" to "Ren", "guiHeavenly" to "Gui",
+    "ziEarthly" to "Zi", "chouEarthly" to "Chou", "yinEarthly" to "Yin", "maoEarthly" to "Mao", "chenEarthly" to "Chen",
+    "siEarthly" to "Si", "wuEarthly" to "Wu Branch", "weiEarthly" to "Wei", "shenEarthly" to "Shen", "youEarthly" to "You",
+    "xuEarthly" to "Xu", "haiEarthly" to "Hai",
+    "soulPalace" to "Life Palace", "bodyPalace" to "Body Palace", "siblingsPalace" to "Siblings", "spousePalace" to "Spouse",
+    "childrenPalace" to "Children", "wealthPalace" to "Wealth", "healthPalace" to "Health", "surfacePalace" to "Travel",
+    "friendsPalace" to "Friends", "careerPalace" to "Career", "propertyPalace" to "Property", "spiritPalace" to "Virtue",
+    "parentsPalace" to "Parents", "originalPalace" to "Origin",
+    "water2nd" to "Water 2", "wood3rd" to "Wood 3", "metal4th" to "Metal 4", "earth5th" to "Earth 5", "fire6th" to "Fire 6",
+    "male" to "Male", "female" to "Female",
+    "miao" to "Bright", "wang" to "Prosperous", "de" to "Gaining", "li" to "Beneficial", "ping" to "Even", "bu" to "Lesser", "xian" to "Dim",
+    "sihuaLu" to "Lu", "sihuaQuan" to "Authority", "sihuaKe" to "Honor", "sihuaJi" to "Affliction",
+    "ziweiMaj" to "Zi Wei", "tianjiMaj" to "Tian Ji", "taiyangMaj" to "Tai Yang", "wuquMaj" to "Wu Qu", "tiantongMaj" to "Tian Tong",
+    "lianzhenMaj" to "Lian Zhen", "tianfuMaj" to "Tian Fu", "taiyinMaj" to "Tai Yin", "tanlangMaj" to "Tan Lang", "jumenMaj" to "Ju Men",
+    "tianxiangMaj" to "Tian Xiang", "tianliangMaj" to "Tian Liang", "qishaMaj" to "Qi Sha", "pojunMaj" to "Po Jun",
+    "zuofuMin" to "Zuo Fu", "youbiMin" to "You Bi", "wenchangMin" to "Wen Chang", "wenquMin" to "Wen Qu", "lucunMin" to "Lu Cun",
+    "tianmaMin" to "Tian Ma", "qingyangMin" to "Qing Yang", "tuoluoMin" to "Tuo Luo", "huoxingMin" to "Huo Xing", "lingxingMin" to "Ling Xing",
+    "tiankuiMin" to "Tian Kui", "tianyueMin" to "Tian Yue", "dikongMin" to "Di Kong", "dijieMin" to "Di Jie",
+    "jieshaAdj" to "Robbery", "tiankong" to "Sky", "tianxing" to "Punishment", "tianyao" to "Allure", "jieshen" to "Relief",
+    "yinsha" to "Hidden harm", "tianxi" to "Happiness", "tianguan" to "Official Star", "tianfu" to "Blessing", "tianku" to "Wailing", "tianxu" to "Empty",
+    "longchi" to "Dragon Pool", "fengge" to "Phoenix Pavilion", "hongluan" to "Red Bird", "guchen" to "Solitude", "guasu" to "Widow",
+    "feilian" to "Slander", "posui" to "Fragmentation", "taifu" to "Assistant", "fenggao" to "Edict", "tianwu" to "Shaman",
+    "tianyue" to "Monthly Star", "santai" to "Three Stages", "bazuo" to "Eight Seats", "enguang" to "Grace", "tiangui" to "Nobility",
+    "tiancai" to "Talent", "tianshou" to "Longevity", "jiekong" to "Blocked", "xunkong" to "Void", "fuxunkong" to "Minor Void",
+    "kongwang" to "Great Void", "jielu" to "Cut Off", "yuede" to "Monthly Virtue",
+    "tianshang" to "Injury", "tianshi" to "Envoy", "tianchu" to "Kitchen",
+    "changsheng" to "Growth", "muyu" to "Bath", "guandai" to "Crowning", "linguan" to "Official", "diwang" to "Prosperity",
+    "shuai" to "Decline", "bing" to "Sickness", "si" to "Death", "mu" to "Tomb", "jue" to "Extinction", "tai" to "Fetus", "yang" to "Nurture",
+    "boshi" to "Doctor", "lishi" to "Strength", "qinglong" to "Green Dragon", "xiaohao" to "Small Loss", "jiangjun" to "General",
+    "zhoushu" to "Recorder", "faylian" to "Flying Lian", "xishen" to "Joy", "bingfu" to "Sickness Charm", "dahao" to "Great Loss",
+    "suipo" to "Year Breaker", "fubing" to "Ambush", "guanfu" to "Government",
+    "suijian" to "Year Build", "huiqi" to "Gloom", "sangmen" to "Mourning", "guansuo" to "Entanglement", "gwanfu" to "Civil Office",
+    "longde" to "Dragon Virtue", "tiande" to "Heaven Virtue", "diaoke" to "Condolence",
+    "jiangxing" to "General Star", "panan" to "Saddle", "suiyi" to "Year Horse", "xiishen" to "Rest", "huagai" to "Canopy",
+    "jiesha" to "Robbery Star", "zhaisha" to "Calamity", "tiansha" to "Heavenly Star", "zhibei" to "Backlash", "xianchi" to "Charm",
+    "yuesha" to "Monthly Affliction", "wangshen" to "Lost Spirit", "nianjie" to "Year Relief",
+    "earlyRatHour" to "Early Rat Hour", "oxHour" to "Ox Hour", "tigerHour" to "Tiger Hour", "rabbitHour" to "Rabbit Hour",
+    "dragonHour" to "Dragon Hour", "snakeHour" to "Snake Hour", "horseHour" to "Horse Hour", "goatHour" to "Goat Hour",
+    "monkeyHour" to "Monkey Hour", "roosterHour" to "Rooster Hour", "dogHour" to "Dog Hour", "pigHour" to "Pig Hour", "lateRatHour" to "Late Rat Hour",
+    "rat" to "Rat", "ox" to "Ox", "tiger" to "Tiger", "rabbit" to "Rabbit", "dragon" to "Dragon", "snake" to "Snake",
+    "horse" to "Horse", "sheep" to "Goat", "monkey" to "Monkey", "rooster" to "Rooster", "dog" to "Dog", "pig" to "Pig",
+    "aries" to "Aries", "taurus" to "Taurus", "gemini" to "Gemini", "cancer" to "Cancer", "leo" to "Leo",
+    "virgo" to "Virgo", "libra" to "Libra", "scorpio" to "Scorpio", "sagittarius" to "Sagittarius",
+    "capricorn" to "Capricorn", "aquarius" to "Aquarius", "pisces" to "Pisces",
+    "decadal" to "Decadal", "childhood" to "Childhood", "yearly" to "Yearly", "monthly" to "Monthly",
+    "daily" to "Daily", "hourly" to "Hourly", "turn" to "Minor Limit", "bodyPalaceLabel" to "Body",
+    "yunkui" to "Yun Kui", "yunyue" to "Yun Yue", "yunchang" to "Yun Chang", "yunqu" to "Yun Qu",
+    "yunluan" to "Yun Luan", "yunxi" to "Yun Xi", "yunlu" to "Yun Lu", "yunyang" to "Yun Yang",
+    "yuntuo" to "Yun Tuo", "yunma" to "Yun Ma",
+    "liukui" to "Liu Kui", "liuyue" to "Liu Yue", "liuchang" to "Liu Chang", "liuqu" to "Liu Qu",
+    "liuluan" to "Liu Luan", "liuxi" to "Liu Xi", "liulu" to "Liu Lu", "liuyang" to "Liu Yang",
+    "liutuo" to "Liu Tuo", "liuma" to "Liu Ma",
+    "yuekui" to "Yue Kui", "yueyue" to "Yue Yue", "yuechang" to "Yue Chang", "yuequ" to "Yue Qu",
+    "yueluan" to "Yue Luan", "yuexi" to "Yue Xi", "yuelu" to "Yue Lu", "yueyang" to "Yue Yang",
+    "yuetuo" to "Yue Tuo", "yuema" to "Yue Ma",
+    "rikui" to "Ri Kui", "riyue" to "Ri Yue", "richang" to "Ri Chang", "riqu" to "Ri Qu",
+    "riluan" to "Ri Luan", "rixi" to "Ri Xi", "rilu" to "Ri Lu", "riyang" to "Ri Yang",
+    "rituo" to "Ri Tuo", "rima" to "Ri Ma",
+    "shikui" to "Shi Kui", "shiyue" to "Shi Yue", "shichang" to "Shi Chang", "shiqu" to "Shi Qu",
+    "shiluan" to "Shi Luan", "shixi" to "Shi Xi", "shilu" to "Shi Lu", "shiyang" to "Shi Yang",
+    "shituo" to "Shi Tuo", "shima" to "Shi Ma",
+)
+
+private val translations = mapOf("zh-CN" to zhCN, "en-US" to enUS)
 
 fun setLanguage(language: String) {
-    currentLanguage = language
+    currentLanguage = if (translations.containsKey(language)) language else "zh-CN"
 }
 
 fun <T> t(key: String): T {
@@ -87,10 +152,12 @@ fun <T> t(key: String): T {
 }
 
 fun <T> kot(value: String, suffix: String? = null): T {
-    val table = translations[currentLanguage] ?: return value as T
-    for ((key, trans) in table) {
-        if ((suffix == null || key.contains(suffix, ignoreCase = true)) && trans == value) {
-            return key as T
+    val tables = linkedSetOf(translations[currentLanguage], zhCN).filterNotNull()
+    for (table in tables) {
+        for ((key, trans) in table) {
+            if ((suffix == null || key.contains(suffix, ignoreCase = true)) && trans == value) {
+                return key as T
+            }
         }
     }
     return value as T
